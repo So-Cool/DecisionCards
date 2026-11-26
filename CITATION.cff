@@ -27,5 +27,6 @@ preferred-citation:
       family-names: Sokol
       affiliation: USI Lugano
   year: 2026
+  # TODO
   # journal: "Venue name"
   # doi: "10.xxxx/xxxxx"

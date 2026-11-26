@@ -1,15 +1,18 @@
 # Decision Cards
 
+<!-- TODO -->
 <!-- [![arXiv][arxiv-shield]][arxiv] -->
 [![Website][website-shield]][website]
 
 An interactive companion to the
+
 > Decision Cards:
 > An Analytical Tool for Mapping Decision Problems and Designing AI Support Systems
 
 research paper by Michaela Benk and Kacper Sokol.
 
 Decision Cards help researchers, designers and decision-makers map a decision problem across three levels
+
 * how the problem is **framed**,
 * which **strategy** is used to decide and
 * the final **choice**
@@ -42,6 +45,7 @@ The page is formatted for A4.
 ## The web application
 
 The file structure is as follows:
+
 ```text
 index.html               One-file app (HTML, CSS and JavaScript)
 examples/
@@ -52,11 +56,13 @@ examples/
 ```
 
 To add a new example:
+
 1. Fill in a card on the page and click **Export JSON**.
 2. Save the file in `examples/`.
 3. Add an entry to `examples/examples.json`.
 
 To run locally:
+
 ```sh
 python3 -m http.server
 open http://localhost:8000
@@ -65,6 +71,7 @@ open http://localhost:8000
 ## Citation
 
 Please cite the following paper when referring to Decision Cards:
+
 ```bibtex
 @article{benk2026decision,
   title={Decision {Cards}: {An} analytical tool for mapping
@@ -73,6 +80,8 @@ Please cite the following paper when referring to Decision Cards:
   year={2026},
 }
 ```
+
+<!-- TODO -->
 <!--
   journal={arXiv Preprint},
   pages={1--43},
@@ -83,5 +92,6 @@ Please cite the following paper when referring to Decision Cards:
 [arxiv]: https://arxiv.org/abs/XXXX.XXXXX
 [arxiv-shield]: https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg
 -->
+
 [website-shield]: https://img.shields.io/badge/website-Decision%20Cards-3a4fa0.svg
 [website]: https://so-cool.github.io/DecisionCards/
