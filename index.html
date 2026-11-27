@@ -62,7 +62,6 @@ input[type=text],textarea{width:100%;background:var(--field);border:1px solid va
 textarea{min-height:70px;resize:vertical}
 .rows{display:flex;flex-direction:column;gap:6px}
 .row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.4fr) 34px 34px 34px;gap:6px;align-items:center}
-.row input[readonly]{background:transparent;border-color:transparent;font-weight:600;padding-left:0}
 .icon{width:34px;height:32px;border:1px solid var(--line);border-radius:5px;background:var(--surface);cursor:pointer;line-height:1}
 .icon.ok{color:var(--ok);border-color:var(--ok);font-weight:700}
 .icon.no{color:var(--no);border-color:var(--no);font-weight:700}
@@ -207,6 +206,19 @@ footer p{margin:4px 0;max-width:90ch}
   ];
   const STRAT_DESC = Object.fromEntries(STRATEGIES);
 
+  // Items from the paper that can be (re-)added from a menu under a section
+  function insertByOrder(rows, name, order) {
+    const rank = order.indexOf(name);
+    const at = rows.findIndex(r => order.indexOf(r.l) > rank);
+    if (at === -1) rows.push(R(name)); else rows.splice(at, 0, R(name));
+  }
+  const PRESETS = {
+    strategy: { items: STRATEGIES, prompt: "Add a strategy…", label: "Add a strategy from the paper",
+                add: (rows, name) => rows.push(R(name)) },
+    ai: { items: AI_ROLES.map(n => [n]), prompt: "Add a role…", label: "Add an AI role from the paper",
+          add: (rows, name) => insertByOrder(rows, name, AI_ROLES) }
+  };
+
   const SECTIONS = [
     { key: "context", title: "Context", q: "What factors affect the decision process?",
       hint: "Who decides, with what experience, under what time pressure and stakes? How similar are the alternatives?" },
@@ -216,7 +228,7 @@ footer p{margin:4px 0;max-width:90ch}
       hint: "Which strategies are available and which are used? Circle the ones that apply. Is delegating to AI one option among several, or is it imposed? Does it fit the problem as framed?" },
     { key: "choice", level: 1, title: "Choice", q: "What is the best choice among alternatives?",
       hint: "Is there a ground truth for the choice? Could it shift as preferences or the situation change?" },
-    { key: "ai", title: "Role of AI", q: "What type of support does the AI offer?", aiOnly: true, fixed: true,
+    { key: "ai", title: "Role of AI", q: "What type of support does the AI offer?", aiOnly: true,
       hint: "Which roles does the AI take? Circle the ones that apply. At which dimension does it act? Does it implicitly frame the problem, for example by choosing the criterion it optimises?" },
     { key: "evaluation", title: "Evaluation", q: "How is the decision support evaluated?", aiOnly: true,
       hint: "Circle what is evaluated and use ✓ and ✗ to record findings. Which dimensions does the evaluation reach? What can it not establish?" }
@@ -285,16 +297,9 @@ footer p{margin:4px 0;max-width:90ch}
     const out = { title: str(o.title), mode: o.mode === "decider" ? "decider" : "full", notes: str(o.notes), sections: {} };
     for (const s of SECTIONS) {
       const rows = o.sections && Array.isArray(o.sections[s.key]) ? o.sections[s.key] : null;
-      if (s.key === "ai") {
-        const map = {};
-        (rows || []).forEach(r => { if (r && AI_ROLES.includes(r.l)) map[r.l] = r; });
-        out.sections.ai = AI_ROLES.map(n => R(n, str(map[n] && map[n].v),
-          (map[n] && ["ok", "no"].includes(map[n].m)) ? map[n].m : "", !!(map[n] && map[n].s === true)));
-      } else {
-        out.sections[s.key] = rows
-          ? rows.filter(r => r && typeof r === "object").map(r => R(str(r.l), str(r.v), ["ok", "no"].includes(r.m) ? r.m : "", r.s === true))
-          : base.sections[s.key];
-      }
+      out.sections[s.key] = rows
+        ? rows.filter(r => r && typeof r === "object").map(r => R(str(r.l), str(r.v), ["ok", "no"].includes(r.m) ? r.m : "", r.s === true))
+        : base.sections[s.key];
     }
     return out;
   }
@@ -393,12 +398,12 @@ footer p{margin:4px 0;max-width:90ch}
           "aria-label": `${MARK_LABEL[r.m]} for ${r.l || "row"}. Click to change.`,
           onclick: () => { r.m = MARKS[(MARKS.indexOf(r.m) + 1) % 3]; renderEditor(); changed(); }
         }, MARK_TEXT[r.m]);
-        const delBtn = s.fixed ? el("span") : el("button", {
+        const delBtn = el("button", {
           class: "icon del", type: "button", title: "Remove row", "aria-label": `Remove ${r.l || "row"}`,
           onclick: () => { rows.splice(i, 1); renderEditor(); changed(); }
         }, "×");
         list.append(el("div", { class: "row" },
-          el("input", { type: "text", value: r.l, readonly: !!s.fixed, "aria-label": `${s.title} item name`,
+          el("input", { type: "text", value: r.l, "aria-label": `${s.title} item name`,
             placeholder: "Item", title: STRAT_DESC[r.l] || null,
             oninput: e => { r.l = e.target.value; changed(); } }),
           el("input", { type: "text", value: r.v, "aria-label": `${s.title}: ${r.l || "item"} details`,
@@ -408,25 +413,24 @@ footer p{margin:4px 0;max-width:90ch}
       });
       panel.append(list);
 
-      if (!s.fixed) {
-        const adders = el("div", { class: "adders" },
-          el("button", { class: "btn", type: "button",
-            onclick: () => { rows.push(R("")); renderEditor(); changed();
-              const inputs = $("#editor").querySelectorAll(`[aria-label="${s.title} item name"]`);
-              if (inputs.length) inputs[inputs.length - 1].focus(); } }, "Add row"));
-        if (s.key === "strategy") {
-          const present = new Set(rows.map(r => r.l));
-          const missing = STRATEGIES.filter(([n]) => !present.has(n));
-          if (missing.length) {
-            const sel = el("select", { class: "btn", "aria-label": "Add a strategy from the paper",
-              onchange: e => { if (e.target.value) { rows.push(R(e.target.value)); renderEditor(); changed(); } } },
-              el("option", { value: "" }, "Add a strategy…"),
-              missing.map(([n, d]) => el("option", { value: n, title: d }, n)));
-            adders.append(sel);
-          }
+      const adders = el("div", { class: "adders" },
+        el("button", { class: "btn", type: "button",
+          onclick: () => { rows.push(R("")); renderEditor(); changed();
+            const inputs = $("#editor").querySelectorAll(`[aria-label="${s.title} item name"]`);
+            if (inputs.length) inputs[inputs.length - 1].focus(); } }, "Add row"));
+      const preset = PRESETS[s.key];
+      if (preset) {
+        const present = new Set(rows.map(r => r.l));
+        const missing = preset.items.filter(([n]) => !present.has(n));
+        if (missing.length) {
+          const sel = el("select", { class: "btn", "aria-label": preset.label,
+            onchange: e => { if (e.target.value) { preset.add(rows, e.target.value); renderEditor(); changed(); } } },
+            el("option", { value: "" }, preset.prompt),
+            missing.map(([n, d]) => el("option", { value: n, title: d || null }, n)));
+          adders.append(sel);
         }
-        panel.append(adders);
       }
+      panel.append(adders);
       ed.append(panel);
     }
 
