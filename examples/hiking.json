@@ -79,6 +79,12 @@
         "v": "fits small world (distance)",
         "m": "",
         "s": true
+      },
+      {
+        "l": "…",
+        "v": "",
+        "m": "",
+        "s": false
       }
     ],
     "choice": [

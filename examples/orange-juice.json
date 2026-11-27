@@ -21,18 +21,6 @@
         "v": "bonus / penalty at stake",
         "m": "",
         "s": false
-      },
-      {
-        "l": "Time pressure",
-        "v": "",
-        "m": "",
-        "s": false
-      },
-      {
-        "l": "Similarity of alternatives",
-        "v": "",
-        "m": "",
-        "s": false
       }
     ],
     "frame": [
@@ -79,6 +67,12 @@
         "v": "",
         "m": "",
         "s": true
+      },
+      {
+        "l": "…",
+        "v": "may inform delegating?",
+        "m": "",
+        "s": false
       }
     ],
     "choice": [
