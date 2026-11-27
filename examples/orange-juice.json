@@ -1,128 +1,174 @@
 {
-  "title": "Pasteurising orange juice (Lee & Moray, 1992)",
+  "title": "OJ pasteurisation",
   "mode": "full",
-  "notes": "The frame (level 3) is fixed by the engineering of the plant rather than by the experimenter, so the small world arises naturally instead of being constructed. Unlike most contemporary reliance studies, the measured decision sits at level 2: operators decide whether to delegate control of each subsystem, while the automation makes the first-order choices (level 1).",
+  "notes": "Based on Lee and Moray (1992), “Trust, control strategies and allocation of function in human–machine systems”, Ergonomics 35(10), 1243–1270, doi:10.1080/00140139208967392.\n\nFilled in as a system designer might. The frame (dimension 3) is fixed by the engineering constraints of the industrial plant rather than by the experimenter, so the small world arises naturally instead of being constructed artificially. Unlike most contemporary (AI) automation reliance studies, which focus on dimension 1, the decision of interest sits in dimension 2: the operator decides whether to delegate control of each subsystem, with the automation then making the corresponding first-order choice (dimension 1).",
   "sections": {
     "context": [
       {
         "l": "Experience",
-        "v": "Students (10 training rounds)",
-        "m": ""
+        "v": "students (ten training rounds)",
+        "m": "",
+        "s": false
       },
       {
-        "l": "Number of decision makers",
-        "v": "1",
-        "m": ""
+        "l": "# of decision-makers",
+        "v": "one",
+        "m": "",
+        "s": false
       },
       {
-        "l": "Risk",
-        "v": "Bonus / penalties",
-        "m": ""
+        "l": "Low- or high-stakes",
+        "v": "bonus / penalty at stake",
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Time pressure",
+        "v": "",
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Similarity of alternatives",
+        "v": "",
+        "m": "",
+        "s": false
       }
     ],
     "frame": [
       {
         "l": "Goals",
-        "v": "Performance vs. safety",
-        "m": ""
+        "v": "performance vs. safety",
+        "m": "",
+        "s": false
       },
       {
         "l": "Criteria",
-        "v": "Juice pasteurised",
-        "m": ""
+        "v": "% of juice pasteurised",
+        "m": "",
+        "s": false
       },
       {
         "l": "Values",
-        "v": "Set by pay scheme",
-        "m": ""
+        "v": "set by remuneration scheme",
+        "m": "",
+        "s": false
       },
       {
         "l": "Alternatives",
-        "v": "Manual vs. automatic control of feed pump, steam pump, heater",
-        "m": ""
+        "v": "manual vs. automatic control of feed pump, steam pump, heater",
+        "m": "",
+        "s": false
       }
     ],
     "strategy": [
       {
         "l": "Rules",
-        "v": "",
-        "m": ""
+        "v": "may inform delegating?",
+        "m": "",
+        "s": false
       },
       {
         "l": "Heuristics",
-        "v": "",
-        "m": ""
+        "v": "may inform delegating?",
+        "m": "",
+        "s": false
       },
       {
-        "l": "Delegation",
+        "l": "Delegating",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       }
     ],
     "choice": [
       {
-        "l": "Choice",
-        "v": "None, or flow rates and temperatures",
-        "m": ""
+        "l": "",
+        "v": "none or flow rates & temperatures",
+        "m": "",
+        "s": false
       }
     ],
     "ai": [
       {
         "l": "None",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Frames",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Strategises",
+        "v": "",
+        "m": "",
+        "s": false
       },
       {
         "l": "Informs",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Evaluates",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Recommends",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Chooses",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       }
     ],
     "evaluation": [
       {
         "l": "Joint performance",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       },
       {
-        "l": "Appropriate trust/reliance",
+        "l": "Appropriate reliance",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
+      },
+      {
+        "l": "Appropriate trust",
+        "v": "",
+        "m": "",
+        "s": true
       },
       {
         "l": "Alignment",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
-        "l": "Coverage",
+        "l": "Coverage (criteria / strategies / alternatives)",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
-        "l": "Number & timing of control actions",
-        "v": "",
-        "m": ""
+        "l": "",
+        "v": "number & timing of control actions",
+        "m": "",
+        "s": false
       }
     ]
   }

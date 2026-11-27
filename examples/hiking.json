@@ -1,138 +1,168 @@
 {
-  "title": "Hiking",
+  "title": "hiking path selection",
   "mode": "full",
-  "notes": "Reliance was appropriate and the DST’s recommendation was accurate, yet the decision process was poor: there was a misalignment at level 3 (what matters) and level 2 (how to decide).",
+  "notes": "The hiking vignette from the paper’s introduction. The reliance was appropriate and the DST recommendation was accurate, yet the decision process was misaligned at dimensions 3 (what matters) and 2 (how to decide).",
   "sections": {
     "context": [
       {
         "l": "Experience",
-        "v": "Novice hiker",
-        "m": ""
+        "v": "novice hiker",
+        "m": "",
+        "s": false
       },
       {
-        "l": "Number of decision makers",
-        "v": "1",
-        "m": ""
+        "l": "# of decision-makers",
+        "v": "one",
+        "m": "",
+        "s": false
       },
       {
         "l": "Low- or high-stakes",
-        "v": "High",
-        "m": ""
+        "v": "high",
+        "m": "",
+        "s": false
       },
       {
         "l": "Time pressure",
-        "v": "Yes (storm)",
-        "m": ""
+        "v": "yes (storm approaching)",
+        "m": "",
+        "s": false
       },
       {
         "l": "Similarity of alternatives",
-        "v": "Paths look similar",
-        "m": ""
+        "v": "paths look alike",
+        "m": "",
+        "s": false
       }
     ],
     "frame": [
       {
         "l": "Goals",
-        "v": "Get from A to B safely",
-        "m": ""
+        "v": "select safer path",
+        "m": "",
+        "s": false
       },
       {
         "l": "Criteria",
-        "v": "Speed, shelter, footing",
-        "m": ""
+        "v": "distance, shelter, footing",
+        "m": "",
+        "s": false
       },
       {
         "l": "Values",
-        "v": "Prefer safety over speed",
-        "m": ""
+        "v": "prefer safety over distance",
+        "m": "",
+        "s": false
       },
       {
         "l": "Alternatives",
-        "v": "Left, right, turn back, wait",
-        "m": ""
+        "v": "left, right, turn back, wait",
+        "m": "",
+        "s": false
       }
     ],
     "strategy": [
       {
         "l": "Rules",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Heuristics",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
-        "l": "Delegation",
-        "v": "Fits the small world (distance)",
-        "m": ""
+        "l": "Delegating",
+        "v": "fits small world (distance)",
+        "m": "",
+        "s": true
       }
     ],
     "choice": [
       {
-        "l": "Final choice",
-        "v": "Go left",
-        "m": ""
+        "l": "",
+        "v": "go left",
+        "m": "",
+        "s": false
       }
     ],
     "ai": [
       {
         "l": "None",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Frames",
-        "v": "Get from A to B quickly",
-        "m": ""
+        "v": "select shorter path",
+        "m": "",
+        "s": true
+      },
+      {
+        "l": "Strategises",
+        "v": "",
+        "m": "",
+        "s": false
       },
       {
         "l": "Informs",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Evaluates",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Recommends",
-        "v": "Go left",
-        "m": ""
+        "v": "go left",
+        "m": "",
+        "s": true
       },
       {
         "l": "Chooses",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       }
     ],
     "evaluation": [
       {
-        "l": "Performance",
+        "l": "Joint performance",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Appropriate reliance",
         "v": "",
-        "m": "ok"
+        "m": "ok",
+        "s": true
       },
       {
-        "l": "Trust",
+        "l": "Appropriate trust",
         "v": "",
-        "m": ""
+        "m": "ok",
+        "s": true
       },
       {
         "l": "Alignment",
-        "v": "Misalignments at levels 2 and 3",
-        "m": "no"
+        "v": "misalignments in dimensions 3 & 2",
+        "m": "no",
+        "s": true
       },
       {
-        "l": "Coverage",
-        "v": "Criteria / strategies / alternatives",
-        "m": ""
+        "l": "Coverage (criteria / strategies / alternatives)",
+        "v": "",
+        "m": "",
+        "s": false
       }
     ]
   }

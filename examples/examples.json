@@ -1,15 +1,15 @@
 {
   "examples": [
     {
-      "label": "Hiking vignette (Fig. 3)",
+      "label": "Hiking vignette",
       "file": "hiking.json"
     },
     {
-      "label": "Orange juice pasteurisation (Fig. 4)",
+      "label": "Orange juice pasteurisation (Lee & Moray, 1992)",
       "file": "orange-juice.json"
     },
     {
-      "label": "Route selection (Fig. 5)",
+      "label": "Route selection (Salimzadeh et al., 2024)",
       "file": "route-selection.json"
     }
   ]

@@ -1,128 +1,168 @@
 {
-  "title": "Route selection (Salimzadeh et al., 2024)",
+  "title": "route selection",
   "mode": "full",
-  "notes": "Goals, criteria, their weighting and the alternatives (level 3) are fixed by the experimenter, as is delegation as the only available strategy (level 2). Uncertainty is operationalised as stated ranges and probabilities, and each task has a correct route, so the task remains a small-world problem. All measured variation and evaluation reside at the level of choice (level 1); alignment at levels 2 and 3 cannot be assessed.",
+  "notes": "Based on Salimzadeh, He and Gadiraju (2024), “Dealing with uncertainty: Understanding the impact of prognostic versus diagnostic tasks on trust and reliance in human–AI decision making”, Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems, doi:10.1145/3613904.3641905.\n\nFilled in as a researcher might. Goals, criteria, values and alternatives (dimension 3) are fixed by design, with delegation being the only available strategy (dimension 2). Each individual task has a correct solution (route), so the decision problem is small-world by construction; uncertainty is introduced through varying trip characteristics. Consequently, evaluation in dimensions 3 and 2 cannot be performed, with all the measured variation attributed to the choices made in dimension 1.",
   "sections": {
     "context": [
       {
         "l": "Experience",
-        "v": "Lay crowd-workers, trained",
-        "m": ""
+        "v": "lay crowd-workers, trained",
+        "m": "",
+        "s": false
       },
       {
-        "l": "Number of decision makers",
-        "v": "1",
-        "m": ""
+        "l": "# of decision-makers",
+        "v": "one",
+        "m": "",
+        "s": false
       },
       {
         "l": "Low- or high-stakes",
-        "v": "Low (£0.20 bonus)",
-        "m": ""
+        "v": "low (£0.20 bonus)",
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Time pressure",
+        "v": "",
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Similarity of alternatives",
+        "v": "",
+        "m": "",
+        "s": false
       }
     ],
     "frame": [
       {
         "l": "Goals",
-        "v": "Minimise travel time + cost",
-        "m": ""
+        "v": "minimise travel time & cost",
+        "m": "",
+        "s": false
       },
       {
         "l": "Criteria",
-        "v": "4/8/12 constraints",
-        "m": ""
+        "v": "4 / 8 / 12 constraints",
+        "m": "",
+        "s": false
       },
       {
         "l": "Values",
-        "v": "Equal weights (imposed)",
-        "m": ""
+        "v": "equal weights",
+        "m": "",
+        "s": false
       },
       {
         "l": "Alternatives",
-        "v": "Predefined routes",
-        "m": ""
+        "v": "predefined routes",
+        "m": "",
+        "s": false
       }
     ],
     "strategy": [
       {
         "l": "Rules",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Heuristics",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
-        "l": "Delegation",
-        "v": "Imposed",
-        "m": ""
+        "l": "Delegating",
+        "v": "",
+        "m": "",
+        "s": true
       }
     ],
     "choice": [
       {
-        "l": "Choice",
-        "v": "“Best” route, before and after advice",
-        "m": ""
+        "l": "",
+        "v": "“best” route before & after advice",
+        "m": "",
+        "s": false
       }
     ],
     "ai": [
       {
         "l": "None",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Frames",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
+      },
+      {
+        "l": "Strategises",
+        "v": "",
+        "m": "",
+        "s": false
       },
       {
         "l": "Informs",
-        "v": "Visual + textual explanations",
-        "m": ""
+        "v": "visual & textual explanations",
+        "m": "",
+        "s": true
       },
       {
         "l": "Evaluates",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
         "l": "Recommends",
-        "v": "1 route, 66.7% accuracy",
-        "m": ""
+        "v": "one route (66.7% accuracy)",
+        "m": "",
+        "s": true
       },
       {
         "l": "Chooses",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       }
     ],
     "evaluation": [
       {
         "l": "Joint performance",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       },
       {
         "l": "Appropriate reliance",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       },
       {
-        "l": "Trust",
+        "l": "Appropriate trust",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": true
       },
       {
         "l": "Alignment",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       },
       {
-        "l": "Coverage",
+        "l": "Coverage (criteria / strategies / alternatives)",
         "v": "",
-        "m": ""
+        "m": "",
+        "s": false
       }
     ]
   }

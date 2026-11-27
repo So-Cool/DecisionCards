@@ -11,22 +11,23 @@ An interactive companion to the
 
 research paper by Michaela Benk and Kacper Sokol.
 
-Decision Cards help researchers, designers and decision-makers map a decision problem across three levels
+Decision Cards help researchers, designers and decision-makers map a decision problem across three dimensions
 
 * how the problem is **framed**,
 * which **strategy** is used to decide and
 * the final **choice**
 
-and record what role AI plays and how its support is evaluated.
+alongside three high-level considerations: the decision-making **context**, the **role** that AI plays and how its support is **evaluated**.
 The [**live demo**][website] available at <https://so-cool.github.io/DecisionCards/> lets you fill in a card in the browser and save it as a PDF or export it for later as JSON.
 
 ## Features
 
 - Fill in all parts of a Decision Card:
-  context, frame (level 3), strategy (level 2), choice (level 1), role of AI and evaluation, with a live preview.
+  context, frame (dimension 3), strategy (dimension 2), choice (dimension 1), role of AI and evaluation, with a live preview.
 - Load the worked examples from the paper:
   the hiking vignette, *Lee and Moray*'s orange juice pasteurisation study and *Salimzadeh et al.*'s route selection study.
-- Add any of the eight second-order strategies described by *Sunstein and Ullmann-Margalit*, add custom rows and mark rows with ✓ or ✗.
+- Record AI roles ranging from none, through framing, strategising, informing, evaluating and recommending, to choosing.
+- Add any of the eight second-order strategies described by *Sunstein and Ullmann-Margalit*, add custom rows, circle the items that apply and mark findings with ✓ or ✗.
 - Switch to decision-maker mode, which hides the role of AI and evaluation so the card can serve as a reusable guide for recurring decisions.
 - Save the card as a PDF with your browser's print dialogue.
 - Keep a draft in your browser, export and import cards as JSON or copy a share link that contains the whole card.

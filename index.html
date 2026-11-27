@@ -61,11 +61,12 @@ a.btn{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decorati
 input[type=text],textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:5px;padding:6px 8px}
 textarea{min-height:70px;resize:vertical}
 .rows{display:flex;flex-direction:column;gap:6px}
-.row{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1.6fr) 34px 34px;gap:6px;align-items:center}
+.row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.4fr) 34px 34px 34px;gap:6px;align-items:center}
 .row input[readonly]{background:transparent;border-color:transparent;font-weight:600;padding-left:0}
 .icon{width:34px;height:32px;border:1px solid var(--line);border-radius:5px;background:var(--surface);cursor:pointer;line-height:1}
 .icon.ok{color:var(--ok);border-color:var(--ok);font-weight:700}
 .icon.no{color:var(--no);border-color:var(--no);font-weight:700}
+.icon.sel{color:var(--accent);border-color:var(--accent);font-weight:700}
 .icon.del{color:var(--muted)}
 .icon.del:hover{color:var(--no)}
 .adders{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -85,17 +86,17 @@ textarea{min-height:70px;resize:vertical}
 .blk h3{margin:0;font-size:16px;font-weight:600}
 .blk .cq{margin:0 0 4px;font-size:13.5px;color:var(--muted);font-style:italic}
 .blk ul{list-style:none;margin:0;padding:0}
-.blk li{display:grid;grid-template-columns:18px minmax(0,auto) 1fr auto;gap:6px;align-items:baseline;padding:2px 0;font-size:14px;line-height:1.4}
+.blk li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:2px 0;font-size:14px;line-height:1.45}
 .blk li .h{color:var(--muted)}
-.blk li .lab{font-family:var(--sans);font-size:13px;font-weight:600;white-space:nowrap}
+.blk li .lab{font-family:var(--sans);font-size:13px;font-weight:600;margin-right:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .blk li .val{font-family:var(--sans);font-size:13px}
-.blk li .val:not(:empty)::before{content:"";}
 .blk li.empty .lab{font-weight:400;color:var(--muted)}
 .blk li .mk{font-family:var(--sans);font-weight:700}
+.blk li .lab.sel{border:1.5px solid var(--accent);border-radius:999px;padding:0 6px;margin-left:-7px}
 .blk li .mk.ok{color:var(--ok)} .blk li .mk.no{color:var(--no)}
 .ctx{margin-bottom:14px}
 
-/* Nested decision levels: frame contains strategy contains choice */
+/* Nested decision dimensions: frame contains strategy contains choice */
 .nest{position:relative;border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 48px;background:var(--l3);margin-bottom:14px}
 .nest .nest{background:var(--l2);margin:10px 0 0 -34px;padding-left:48px}
 .nest .nest .nest{background:var(--l1)}
@@ -104,7 +105,7 @@ textarea{min-height:70px;resize:vertical}
 .bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .bottom.single{grid-template-columns:1fr}
 .boxed{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.agency{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:4px}
+.autonomy{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:4px}
 .ai li.empty .lab{color:var(--muted)}
 .notes{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 .notes h3{font-size:14px;margin:0 0 2px}
@@ -138,7 +139,8 @@ footer p{margin:4px 0;max-width:90ch}
   .preview{position:static}
   .card{border:none;box-shadow:none;padding:0}
   .card,.nest,.boxed{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .nest,.boxed,.ctx,.notes{break-inside:avoid}
+  .nest,.boxed,.ctx{break-inside:avoid}
+  .notes h3{break-after:avoid}
   .bottom{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -190,18 +192,18 @@ footer p{margin:4px 0;max-width:90ch}
 (() => {
   "use strict";
 
-  const AI_ROLES = ["None", "Frames", "Informs", "Evaluates", "Recommends", "Chooses"];
+  const AI_ROLES = ["None", "Frames", "Strategises", "Informs", "Evaluates", "Recommends", "Chooses"];
 
   // Second-order strategies (Sunstein & Ullmann-Margalit), as in Table 1 of the paper
   const STRATEGIES = [
-    ["Rules", "Adopt a rule in advance for challenging or repetitive decisions."],
+    ["Rules", "Adopt a rule (ex ante specification of results) in anticipation of challenging or repetitive decisions."],
     ["Heuristics", "Rely on a mental shortcut that bypasses case-by-case choices."],
-    ["Presumptions", "Act on an assumption until certain circumstances arise, then reconsider."],
+    ["Presumptions", "Act on the assumption that P is true until circumstances A arise, in which case stop relying on P and reconsider the situation."],
     ["Standards", "Adopt a vague, value-based criterion that structures judgement without settling it."],
-    ["Routines", "Rely on a habit-like but deliberate behavioural pattern."],
-    ["Small steps", "Make a narrow, reversible decision now and defer the larger question."],
-    ["Picking", "Decide on an arbitrary or random basis rather than for a reason."],
-    ["Delegation", "Hand the decision to another party, such as a person or an AI tool."]
+    ["Routines", "Rely on a behavioural pattern that is habit-like, but more voluntary and self-conscious than a habit."],
+    ["Small steps", "Make a narrow, reversible decision now and defer answering the larger question."],
+    ["Picking", "Decide on an arbitrary or random basis rather than choosing for a reason."],
+    ["Delegating", "Hand the decision over to another party, e.g., a spouse, a colleague or an AI tool. Delegation can range from consultation all the way to fully relinquished control."]
   ];
   const STRAT_DESC = Object.fromEntries(STRATEGIES);
 
@@ -209,30 +211,31 @@ footer p{margin:4px 0;max-width:90ch}
     { key: "context", title: "Context", q: "What factors affect the decision process?",
       hint: "Who decides, with what experience, under what time pressure and stakes? How similar are the alternatives?" },
     { key: "frame", level: 3, title: "Frame", q: "What should be considered to make the choice?",
-      hint: "Who set these goals, criteria and alternatives: the decision-maker, the designer or the experimenter? What has been left out?" },
+      hint: "Who set these goals, criteria, values and alternatives: the decision-maker, the designer or the experimenter? What has been left out?" },
     { key: "strategy", level: 2, title: "Strategy", q: "How is the choice made?",
-      hint: "Which strategies are available? Is delegating to AI one option among several, or is it imposed? Does it fit the problem as framed?" },
+      hint: "Which strategies are available and which are used? Circle the ones that apply. Is delegating to AI one option among several, or is it imposed? Does it fit the problem as framed?" },
     { key: "choice", level: 1, title: "Choice", q: "What is the best choice among alternatives?",
       hint: "Is there a ground truth for the choice? Could it shift as preferences or the situation change?" },
     { key: "ai", title: "Role of AI", q: "What type of support does the AI offer?", aiOnly: true, fixed: true,
-      hint: "At which level does the AI act? Does it implicitly frame the problem, for example by choosing the criterion it optimises?" },
+      hint: "Which roles does the AI take? Circle the ones that apply. At which dimension does it act? Does it implicitly frame the problem, for example by choosing the criterion it optimises?" },
     { key: "evaluation", title: "Evaluation", q: "How is the decision support evaluated?", aiOnly: true,
-      hint: "Which levels does the evaluation reach? What can it not establish? Use ✓ and ✗ to record findings." }
+      hint: "Circle what is evaluated and use ✓ and ✗ to record findings. Which dimensions does the evaluation reach? What can it not establish?" }
   ];
 
-  const R = (l, v = "", m = "") => ({ l, v, m });
+  const R = (l, v = "", m = "", s = false) => ({ l, v, m, s });
   const aiRows = (o = {}) => AI_ROLES.map(r => R(r, o[r] || ""));
 
   function blank() {
     return {
       title: "", mode: "full", notes: "",
       sections: {
-        context: [R("Experience"), R("Number of decision makers"), R("Time pressure"), R("Similarity of alternatives")],
+        context: [R("Experience"), R("# of decision-makers"), R("Low- or high-stakes"), R("Time pressure"), R("Similarity of alternatives")],
         frame: [R("Goals"), R("Criteria"), R("Values"), R("Alternatives")],
-        strategy: [R("Rules"), R("Heuristics"), R("Delegation")],
-        choice: [R("Final choice")],
+        strategy: [R("Rules"), R("Heuristics"), R("Delegating")],
+        choice: [R("")],
         ai: aiRows(),
-        evaluation: [R("Joint performance"), R("Appropriate trust/reliance"), R("Alignment"), R("Coverage")]
+        evaluation: [R("Joint performance"), R("Appropriate reliance"), R("Appropriate trust"), R("Alignment"),
+                     R("Coverage (criteria / strategies / alternatives)")]
       }
     };
   }
@@ -285,10 +288,11 @@ footer p{margin:4px 0;max-width:90ch}
       if (s.key === "ai") {
         const map = {};
         (rows || []).forEach(r => { if (r && AI_ROLES.includes(r.l)) map[r.l] = r; });
-        out.sections.ai = AI_ROLES.map(n => R(n, str(map[n] && map[n].v), (map[n] && ["ok", "no"].includes(map[n].m)) ? map[n].m : ""));
+        out.sections.ai = AI_ROLES.map(n => R(n, str(map[n] && map[n].v),
+          (map[n] && ["ok", "no"].includes(map[n].m)) ? map[n].m : "", !!(map[n] && map[n].s === true)));
       } else {
         out.sections[s.key] = rows
-          ? rows.filter(r => r && typeof r === "object").map(r => R(str(r.l), str(r.v), ["ok", "no"].includes(r.m) ? r.m : ""))
+          ? rows.filter(r => r && typeof r === "object").map(r => R(str(r.l), str(r.v), ["ok", "no"].includes(r.m) ? r.m : "", r.s === true))
           : base.sections[s.key];
       }
     }
@@ -371,13 +375,19 @@ footer p{margin:4px 0;max-width:90ch}
       const hidden = s.aiOnly && state.mode === "decider";
       const rows = state.sections[s.key];
       const panel = el("div", { class: "panel" + (hidden ? " section-hidden" : "") },
-        el("h2", {}, s.title, s.level ? el("span", { class: "lvl" }, `Level ${s.level}`) : null,
+        el("h2", {}, s.title, s.level ? el("span", { class: "lvl" }, `Dimension ${s.level}`) : null,
           hidden ? el("span", { class: "lvl" }, "hidden in decision-maker mode") : null),
         el("p", { class: "q" }, s.q),
         el("p", { class: "hint" }, s.hint));
 
       const list = el("div", { class: "rows" });
       rows.forEach((r, i) => {
+        const selBtn = el("button", {
+          class: "icon" + (r.s ? " sel" : ""), type: "button", "aria-pressed": r.s ? "true" : "false",
+          title: r.s ? "Circled: applies (click to remove)" : "Not circled (click to circle)",
+          "aria-label": `Circle ${r.l || "row"}`,
+          onclick: () => { r.s = !r.s; renderEditor(); changed(); }
+        }, r.s ? "◉" : "○");
         const markBtn = el("button", {
           class: "icon " + r.m, type: "button", title: MARK_LABEL[r.m] + " (click to change)",
           "aria-label": `${MARK_LABEL[r.m]} for ${r.l || "row"}. Click to change.`,
@@ -394,7 +404,7 @@ footer p{margin:4px 0;max-width:90ch}
           el("input", { type: "text", value: r.v, "aria-label": `${s.title}: ${r.l || "item"} details`,
             placeholder: s.key === "strategy" ? (STRAT_DESC[r.l] || "Notes") : "Details",
             oninput: e => { r.v = e.target.value; changed(); } }),
-          markBtn, delBtn));
+          selBtn, markBtn, delBtn));
       });
       panel.append(list);
 
@@ -430,10 +440,11 @@ footer p{margin:4px 0;max-width:90ch}
   // ---------- card preview ----------
   function listFor(rows) {
     return el("ul", {}, rows.filter(r => r.l || r.v).map(r =>
-      el("li", { class: r.v || r.m ? "" : "empty" },
+      el("li", { class: r.v || r.m || r.s ? "" : "empty" },
         el("span", { class: "h", "aria-hidden": "true" }, "☞"),
-        el("span", { class: "lab" }, r.l),
-        el("span", { class: "val" }, r.v),
+        el("span", {},
+          r.l ? el("span", { class: "lab" + (r.s ? " sel" : "") }, r.l) : null,
+          el("span", { class: "val" }, r.v)),
         el("span", { class: "mk " + r.m }, r.m ? MARK_TEXT[r.m] : ""))));
   }
   function block(s, extraClass = "") {
@@ -451,18 +462,18 @@ footer p{margin:4px 0;max-width:90ch}
 
     card.append(block(sec("context"), "ctx"));
 
-    // Nested levels: choice sits inside strategy, which sits inside frame
+    // Nested dimensions: choice sits inside strategy, which sits inside frame
     const mk = (k, inner) => {
       const s = sec(k);
       return el("div", { class: "nest" },
-        el("span", { class: "num", "aria-label": `Level ${s.level}` }, String(s.level)),
+        el("span", { class: "num", "aria-label": `Dimension ${s.level}` }, String(s.level)),
         block(s), inner);
     };
     card.append(mk("frame", mk("strategy", mk("choice", null))));
 
     if (state.mode !== "decider") {
       const ai = block(sec("ai"), "ai");
-      ai.append(el("div", { class: "agency" }, "↓ increasing AI agency"));
+      ai.append(el("div", { class: "autonomy" }, "↓ increasing AI autonomy"));
       card.append(el("div", { class: "bottom" },
         el("div", { class: "boxed" }, ai),
         el("div", { class: "boxed" }, block(sec("evaluation")))));
